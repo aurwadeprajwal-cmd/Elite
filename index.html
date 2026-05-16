@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ATHLETIX — Built to Perform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --dark2: #1a1a1a;
+      --dark3: #222222;
+      --white: #ffffff;
+      --off-white: #e8e6e0;
+      --accent: #e8ff00;
+      --accent-dark: #b8cc00;
+      --gray: #888888;
+      --gray-light: #cccccc;
+      --red: #e03030;
+      --transition: 0.25s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--off-white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; cursor: pointer; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    p { margin-bottom: 1rem; color: var(--gray-light); }
+    p:last-child { margin-bottom: 0; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 5rem 0; }
+    .accent { color: var(--accent); }
+
+    /* ========== PAGE SYSTEM ========== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ========== TYPOGRAPHY ========== */
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+    }
+    .text-center { text-align: center; }
+
+    .eyebrow-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 2px;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: var(--black); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid var(--white); }
+    .btn-outline:hover { background: var(--white); color: var(--black); }
+    .btn-full { width: 100%; text-align: center; }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1f1f1f;
+      transition: padding var(--transition);
+    }
+    .logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .hamburger { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+    /* ========== HOME: HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 8rem 2.5rem 4rem;
+      background: var(--black);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%; height: 100%;
+      background: linear-gradient(135deg, #0a2a00 0%, #1a3a00 50%, #0a1a0a 100%);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%; height: 100%;
+      background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(232,255,0,0.03) 40px, rgba(232,255,0,0.03) 41px);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 600px; }
+    .hero-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(5rem, 12vw, 10rem);
+      font-weight: 900;
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .hero-sub { font-size: 1.1rem; color: var(--gray-light); margin-bottom: 2.5rem; max-width: 420px; line-height: 1.7; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-badge { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); z-index: 3; }
+    .badge-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent);
+      animation: spin-slow 20s linear infinite;
+    }
+    .badge-circle .small { font-size: 0.65rem; }
+    @keyframes spin-slow {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+    .hero-bg-text {
+      position: absolute; right: -2%; bottom: -5%;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20vw; font-weight: 900;
+      color: rgba(255,255,255,0.02);
+      text-transform: uppercase; letter-spacing: -0.05em;
+      pointer-events: none; z-index: 1; line-height: 1;
+    }
+
+    /* ========== STATS BAR ========== */
+    .stats-bar {
+      background: var(--accent);
+      padding: 1.5rem 2.5rem;
+      display: flex; align-items: center;
+      justify-content: center; gap: 3rem; flex-wrap: wrap;
+    }
+    .stat { display: flex; flex-direction: column; align-items: center; }
+    .stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 900; color: var(--black); line-height: 1; }
+    .stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(0,0,0,0.6); }
+    .stat-divider { width: 1px; height: 40px; background: rgba(0,0,0,0.2); }
+
+    /* ========== CATEGORIES ========== */
+    .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #1a1a1a; }
+    .category-card {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2rem; min-height: 300px;
+      position: relative; overflow: hidden; cursor: pointer;
+      transition: transform var(--transition);
+    }
+    .category-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+      z-index: 1; transition: opacity var(--transition);
+    }
+    .category-card:hover { transform: scale(1.02); }
+    .cat-running { background: linear-gradient(135deg, #1a2a1a, #2a4a2a); }
+    .cat-gym { background: linear-gradient(135deg, #1a1a2a, #2a2a4a); }
+    .cat-football { background: linear-gradient(135deg, #2a1a1a, #4a2a1a); }
+    .cat-yoga { background: linear-gradient(135deg, #1a2a2a, #1a3a3a); }
+    .cat-label { position: relative; z-index: 2; font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--white); }
+    .cat-arrow { position: relative; z-index: 2; font-size: 1.5rem; color: var(--accent); margin-top: 0.5rem; transition: transform var(--transition); }
+    .category-card:hover .cat-arrow { transform: translateX(8px); }
+
+    /* ========== PRODUCTS GRID ========== */
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; }
+    .section-header .section-title { margin-bottom: 0; }
+    .view-all { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); transition: color var(--transition); }
+    .view-all:hover { color: var(--white); }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .product-card {
+      background: var(--dark2); border: 1px solid #222;
+      border-radius: 2px; overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .product-img { height: 240px; position: relative; background-size: cover; background-position: center; }
+    .img-1 { background: linear-gradient(135deg, #0f2010, #1a3a1a, #2a5a2a); }
+    .img-2 { background: linear-gradient(135deg, #100f20, #1a1a3a, #2a2a5a); }
+    .img-3 { background: linear-gradient(135deg, #201010, #3a1a1a, #5a2a2a); }
+    .img-4 { background: linear-gradient(135deg, #10201a, #1a3a2a, #2a5a4a); }
+    .img-5 { background: linear-gradient(135deg, #201a10, #3a2a1a, #5a4a2a); }
+    .img-6 { background: linear-gradient(135deg, #10181a, #1a2a2a, #2a4a4a); }
+    .img-7 { background: linear-gradient(135deg, #1a1020, #2a1a3a, #3a2a5a); }
+    .img-8 { background: linear-gradient(135deg, #1a1810, #3a2a1a, #5a4a2a); }
+    .badge-new, .badge-hot, .badge-sale {
+      position: absolute; top: 1rem; left: 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.6rem; border-radius: 2px;
+    }
+    .badge-new { background: var(--accent); color: var(--black); }
+    .badge-hot { background: var(--red); color: var(--white); }
+    .badge-sale { background: var(--black); color: var(--accent); border: 1px solid var(--accent); }
+    .product-info { padding: 1.25rem; }
+    .product-cat { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.3rem; }
+    .product-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--white); margin-bottom: 1rem; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); }
+    .btn-add {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      background: transparent; color: var(--white); border: 1px solid #444;
+      padding: 0.4rem 0.85rem; border-radius: 2px; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-add:hover { background: var(--accent); color: var(--black); border-color: var(--accent); }
+
+    /* ========== PROMO BANNER ========== */
+    .promo-banner { background: var(--dark3); border-top: 1px solid #222; border-bottom: 1px solid #222; padding: 4rem 0; }
+    .promo-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .promo-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.01em; color: var(--white); line-height: 1; margin-bottom: 0.5rem; }
+    .promo-sub { color: var(--gray-light); font-size: 1rem; margin: 0; }
+    .promo-sub strong { color: var(--accent); }
+
+    /* ========== FEATURES ========== */
+    .features-section { background: var(--dark); }
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .feature { text-align: center; padding: 2rem 1rem; }
+    .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .feature h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--white); margin-bottom: 0.75rem; }
+    .feature p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; margin: 0; }
+
+    /* ========== PAGE HERO (inner pages) ========== */
+    .page-hero { padding: 8rem 0 4rem; background: var(--dark); border-bottom: 1px solid #1a1a1a; }
+    .page-title { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(3rem, 7vw, 6rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; color: var(--white); line-height: 1; margin-bottom: 1rem; }
+    .page-sub { font-size: 1.1rem; color: var(--gray-light); max-width: 500px; margin: 0; }
+
+    /* ========== SHOP PAGE ========== */
+    .shop-section { padding: 4rem 0; }
+    .shop-layout { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: start; }
+    .filters-sidebar { background: var(--dark2); border: 1px solid #222; padding: 1.5rem; border-radius: 2px; position: sticky; top: 6rem; }
+    .filter-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #333; }
+    .filter-group { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #1f1f1f; }
+    .filter-group h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 0.75rem; }
+    .filter-group label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--gray); margin-bottom: 0.4rem; cursor: pointer; transition: color var(--transition); }
+    .filter-group label:hover { color: var(--white); }
+    .filter-group input[type="checkbox"], .filter-group input[type="radio"] { accent-color: var(--accent); width: 14px; height: 14px; }
+    .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+    .size-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; background: transparent; border: 1px solid #333; color: var(--gray); padding: 0.4rem; border-radius: 2px; cursor: pointer; transition: all var(--transition); }
+    .size-btn:hover, .size-btn.active { background: var(--accent); color: var(--black); border-color: var(--accent); }
+    .filter-reset { width: 100%; font-size: 0.8rem; padding: 0.6rem; }
+    .shop-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+    .result-count { font-size: 0.9rem; color: var(--gray); margin: 0; }
+    .result-count strong { color: var(--white); }
+    .sort-select { background: var(--dark2); border: 1px solid #333; color: var(--white); padding: 0.5rem 1rem; font-family: 'Barlow', sans-serif; font-size: 0.85rem; border-radius: 2px; cursor: pointer; }
+    .shop-main .products-grid { grid-template-columns: repeat(3, 1fr); }
+
+    /* ========== ABOUT PAGE ========== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text .section-title { margin-bottom: 1.5rem; }
+    .about-text p { color: var(--gray-light); line-height: 1.8; }
+    .about-visual { position: relative; }
+    .about-img-placeholder { background: linear-gradient(135deg, var(--dark2), var(--dark3)); border: 1px solid #2a2a2a; height: 400px; display: flex; align-items: center; justify-content: center; border-radius: 2px; }
+    .about-img-text { font-family: 'Barlow Condensed', sans-serif; font-size: 2.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(232,255,0,0.3); text-align: center; line-height: 1.2; }
+    .about-accent-box { position: absolute; bottom: -1.5rem; left: -1.5rem; background: var(--accent); color: var(--black); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 1rem 1.5rem; border-radius: 2px; }
+    .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .value-card { background: var(--dark2); border: 1px solid #222; padding: 2rem 1.5rem; border-radius: 2px; transition: border-color var(--transition); }
+    .value-card:hover { border-color: var(--accent); }
+    .value-num { font-family: 'Barlow Condensed', sans-serif; font-size: 3rem; font-weight: 900; color: rgba(232,255,0,0.15); line-height: 1; margin-bottom: 1rem; }
+    .value-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--white); margin-bottom: 0.75rem; }
+    .value-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.6; margin: 0; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .team-card { background: var(--dark2); border: 1px solid #222; padding: 2rem; text-align: center; border-radius: 2px; transition: transform var(--transition); }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-avatar { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; margin: 0 auto 1.25rem; letter-spacing: 0.05em; }
+    .av-1 { background: rgba(232,255,0,0.15); color: var(--accent); border: 1px solid rgba(232,255,0,0.3); }
+    .av-2 { background: rgba(100,150,255,0.15); color: #aabbff; border: 1px solid rgba(100,150,255,0.3); }
+    .av-3 { background: rgba(255,100,100,0.15); color: #ffaaaa; border: 1px solid rgba(255,100,100,0.3); }
+    .team-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: var(--white); margin-bottom: 0.25rem; }
+    .team-role { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .team-bio { font-size: 0.9rem; color: var(--gray); line-height: 1.6; margin: 0; }
+
+    /* ========== CONTACT PAGE ========== */
+    .contact-section { padding: 4rem 0 6rem; }
+    .contact-layout { display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: start; }
+    .contact-form-wrap { background: var(--dark2); border: 1px solid #222; padding: 2.5rem; border-radius: 2px; }
+    .form-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--white); margin-bottom: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.5rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--dark3); border: 1px solid #333; color: var(--white); padding: 0.85rem 1rem; font-family: 'Barlow', sans-serif; font-size: 0.95rem; border-radius: 2px; outline: none; transition: border-color var(--transition); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: #444; }
+    .form-group select option { background: var(--dark3); }
+    .form-group textarea { resize: vertical; }
+    .form-success { display: none; margin-top: 1rem; padding: 1rem; background: rgba(232,255,0,0.1); border: 1px solid rgba(232,255,0,0.3); border-radius: 2px; color: var(--accent); font-size: 0.9rem; text-align: center; }
+    .contact-info { position: sticky; top: 6rem; }
+    .info-block { display: flex; gap: 1rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #1f1f1f; }
+    .info-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .info-block h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+    .info-block p { font-size: 0.9rem; color: var(--gray-light); margin: 0; line-height: 1.6; }
+    .info-note { color: var(--gray) !important; font-size: 0.8rem !important; margin-top: 0.2rem !important; }
+    .social-links { margin-bottom: 2rem; }
+    .social-links h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .social-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .social-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 0.85rem; border: 1px solid #333; border-radius: 2px; color: var(--gray-light); transition: all var(--transition); }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .faq-teaser h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .faq-item { border-bottom: 1px solid #1f1f1f; padding: 0.75rem 0; }
+    .faq-item summary { font-size: 0.9rem; color: var(--gray-light); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .faq-item summary::after { content: '+'; color: var(--accent); font-size: 1.1rem; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p { font-size: 0.85rem; color: var(--gray); margin: 0.75rem 0 0; line-height: 1.6; }
+
+    /* ========== FOOTER ========== */
+    .footer { background: var(--dark); border-top: 1px solid #1f1f1f; padding-top: 4rem; }
+    .footer-inner { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; }
+    .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 900; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.75rem; }
+    .footer-brand p { font-size: 0.9rem; color: var(--gray); margin: 0; }
+    .footer-links h4, .footer-contact h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .footer-links ul li { margin-bottom: 0.5rem; }
+    .footer-links a { font-size: 0.9rem; color: var(--gray); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--white); }
+    .footer-contact p { font-size: 0.9rem; color: var(--gray); margin-bottom: 0.4rem; }
+    .footer-bottom { border-top: 1px solid #1a1a1a; padding: 1.5rem 0; text-align: center; }
+    .footer-bottom p { font-size: 0.8rem; color: #444; margin: 0; letter-spacing: 0.05em; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--black); flex-direction: column; padding: 1.5rem 2rem; gap: 1.25rem; border-bottom: 1px solid #222; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      .hero-title { font-size: 5rem; }
+      .hero-badge { display: none; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: 1fr; }
+      .shop-layout { grid-template-columns: 1fr; }
+      .filters-sidebar { position: static; }
+      .shop-main .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .promo-inner { flex-direction: column; text-align: center; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .stats-bar { gap: 1.5rem; }
+      .stat-divider { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 3.5rem; }
+      .categories-grid, .products-grid, .shop-main .products-grid, .features-grid, .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <span class="logo" onclick="navigate('home')">ATHLETIX</span>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="navigate('home')" data-page="home" class="active">Home</a></li>
+      <li><a onclick="navigate('shop')" data-page="shop">Shop</a></li>
+      <li><a onclick="navigate('about')" data-page="about">About</a></li>
+      <li><a onclick="navigate('contact')" data-page="contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </nav>
+
+  <!-- ========== HOME PAGE ========== -->
+  <div class="page active" id="page-home">
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">NEW SEASON DROP</p>
+        <h1 class="hero-title">BUILT<br/><span class="accent">TO</span><br/>PERFORM</h1>
+        <p class="hero-sub">Engineered for athletes who refuse to slow down. Premium sports apparel for every discipline.</p>
+        <div class="hero-cta">
+          <button onclick="navigate('shop')" class="btn btn-primary">Shop Now</button>
+          <button onclick="navigate('about')" class="btn btn-outline">Our Story</button>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-circle">
+          <span>FREE</span><span class="small">SHIPPING</span><span>OVER ₹999</span>
+        </div>
+      </div>
+      <div class="hero-bg-text">SPORT</div>
+    </section>
+
+    <section class="stats-bar">
+      <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Athletes</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Products</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">15+</span><span class="stat-label">Sports</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Rating</span></div>
+    </section>
+
+    <section class="section categories-section">
+      <div class="container">
+        <h2 class="section-title">SHOP BY <span class="accent">SPORT</span></h2>
+        <div class="categories-grid">
+          <div class="category-card cat-running" onclick="navigate('shop')"><div class="cat-label">Running</div><div class="cat-arrow">→</div></div>
+          <div class="category-card cat-gym" onclick="navigate('shop')"><div class="cat-label">Gym & Training</div><div class="cat-arrow">→</div></div>
+          <div class="category-card cat-football" onclick="navigate('shop')"><div class="cat-label">Football</div><div class="cat-arrow">→</div></div>
+          <div class="category-card cat-yoga" onclick="navigate('shop')"><div class="cat-label">Yoga & Wellness</div><div class="cat-arrow">→</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section products-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">FEATURED <span class="accent">GEAR</span></h2>
+          <a onclick="navigate('shop')" class="view-all">View All →</a>
+        </div>
+        <div class="products-grid">
+          <div class="product-card"><div class="product-img img-1"><span class="badge-new">NEW</span></div><div class="product-info"><p class="product-cat">Running</p><h3 class="product-name">AeroStride Pro Tee</h3><div class="product-footer"><span class="product-price">₹1,299</span><button class="btn-add">+ Add</button></div></div></div>
+          <div class="product-card"><div class="product-img img-2"><span class="badge-hot">🔥 HOT</span></div><div class="product-info"><p class="product-cat">Training</p><h3 class="product-name">FlexCore Shorts</h3><div class="product-footer"><span class="product-price">₹999</span><button class="btn-add">+ Add</button></div></div></div>
+          <div class="product-card"><div class="product-img img-3"></div><div class="product-info"><p class="product-cat">Football</p><h3 class="product-name">StrikeZone Jersey</h3><div class="product-footer"><span class="product-price">₹1,599</span><button class="btn-add">+ Add</button></div></div></div>
+          <div class="product-card"><div class="product-img img-4"><span class="badge-sale">20% OFF</span></div><div class="product-info"><p class="product-cat">Yoga</p><h3 class="product-name">ZenFlow Leggings</h3><div class="product-footer"><span class="product-price">₹1,199</span><button class="btn-add">+ Add</button></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-banner">
+      <div class="container promo-inner">
+        <div><h2 class="promo-title">PUSH YOUR <span class="accent">LIMITS</span></h2><p class="promo-sub">Get 15% off your first order. Use code <strong>FIRST15</strong></p></div>
+        <button onclick="navigate('shop')" class="btn btn-primary">Claim Offer</button>
+      </div>
+    </section>
+
+    <section class="section features-section">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature"><div class="feature-icon">⚡</div><h3>Performance Fabric</h3><p>Moisture-wicking, 4-way stretch tech built for maximum output.</p></div>
+          <div class="feature"><div class="feature-icon">🛡️</div><h3>Durable Build</h3><p>Reinforced seams and anti-fade dye that lasts through every session.</p></div>
+          <div class="feature"><div class="feature-icon">🚀</div><h3>Free Fast Shipping</h3><p>Orders above ₹999 ship free across India within 3–5 days.</p></div>
+          <div class="feature"><div class="feature-icon">🔄</div><h3>Easy Returns</h3><p>Hassle-free 30-day returns — no questions asked.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand"><div class="footer-logo">ATHLETIX</div><p>Built to perform. Made for champions.</p></div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a onclick="navigate('home')">Home</a></li><li><a onclick="navigate('shop')">Shop</a></li><li><a onclick="navigate('about')">About</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact</h4><p>support@athletix.in</p><p>+91 98765 43210</p><p>Nagpur, Maharashtra, India</p></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ATHLETIX. All rights reserved.</p></div>
+    </footer>
+  </div>
+
+  <!-- ========== SHOP PAGE ========== -->
+  <div class="page" id="page-shop">
+    <section class="page-hero"><div class="container"><h1 class="page-title">ALL <span class="accent">PRODUCTS</span></h1><p class="page-sub">Find your edge. Shop performance wear across every sport.</p></div></section>
+
+    <section class="section shop-section">
+      <div class="container shop-layout">
+        <aside class="filters-sidebar">
+          <h3 class="filter-title">FILTERS</h3>
+          <div class="filter-group"><h4>Category</h4><label><input type="checkbox" checked /> All</label><label><input type="checkbox" /> Running</label><label><input type="checkbox" /> Gym & Training</label><label><input type="checkbox" /> Football</label><label><input type="checkbox" /> Yoga</label><label><input type="checkbox" /> Cycling</label><label><input type="checkbox" /> Basketball</label></div>
+          <div class="filter-group"><h4>Gender</h4><label><input type="checkbox" checked /> All</label><label><input type="checkbox" /> Men</label><label><input type="checkbox" /> Women</label><label><input type="checkbox" /> Unisex</label></div>
+          <div class="filter-group"><h4>Price Range</h4><label><input type="radio" name="price" checked /> All Prices</label><label><input type="radio" name="price" /> Under ₹999</label><label><input type="radio" name="price" /> ₹1,000 – ₹1,999</label><label><input type="radio" name="price" /> ₹2,000+</label></div>
+          <div class="filter-group"><h4>Size</h4><div class="size-grid"><button class="size-btn active">XS</button><button class="size-btn">S</button><button class="size-btn">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button></div></div>
+          <button class="btn btn-outline filter-reset">Reset Filters</button>
+        </aside>
+        <div class="shop-main">
+          <div class="shop-toolbar"><p class="result-count">Showing <strong>12</strong> products</p><select class="sort-select"><option>Sort: Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Newest First</option></select></div>
+          <div class="products-grid">
+            <div class="product-card"><div class="product-img img-1"><span class="badge-new">NEW</span></div><div class="product-info"><p class="product-cat">Running · Men</p><h3 class="product-name">AeroStride Pro Tee</h3><div class="product-footer"><span class="product-price">₹1,299</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-2"><span class="badge-hot">🔥 HOT</span></div><div class="product-info"><p class="product-cat">Training · Unisex</p><h3 class="product-name">FlexCore Shorts</h3><div class="product-footer"><span class="product-price">₹999</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-3"></div><div class="product-info"><p class="product-cat">Football · Men</p><h3 class="product-name">StrikeZone Jersey</h3><div class="product-footer"><span class="product-price">₹1,599</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-4"><span class="badge-sale">20% OFF</span></div><div class="product-info"><p class="product-cat">Yoga · Women</p><h3 class="product-name">ZenFlow Leggings</h3><div class="product-footer"><span class="product-price">₹1,199</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-5"></div><div class="product-info"><p class="product-cat">Running · Women</p><h3 class="product-name">SwiftPace Jacket</h3><div class="product-footer"><span class="product-price">₹2,199</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-6"><span class="badge-new">NEW</span></div><div class="product-info"><p class="product-cat">Gym · Men</p><h3 class="product-name">PowerLift Tank</h3><div class="product-footer"><span class="product-price">₹849</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-7"></div><div class="product-info"><p class="product-cat">Basketball · Men</p><h3 class="product-name">CourtKing Jersey</h3><div class="product-footer"><span class="product-price">₹1,499</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-8"><span class="badge-sale">15% OFF</span></div><div class="product-info"><p class="product-cat">Cycling · Unisex</p><h3 class="product-name">VeloRide Bib</h3><div class="product-footer"><span class="product-price">₹1,899</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-1"></div><div class="product-info"><p class="product-cat">Yoga · Women</p><h3 class="product-name">FlowState Sports Bra</h3><div class="product-footer"><span class="product-price">₹799</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-3"><span class="badge-hot">🔥 HOT</span></div><div class="product-info"><p class="product-cat">Training · Unisex</p><h3 class="product-name">GroundWork Hoodie</h3><div class="product-footer"><span class="product-price">₹2,499</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-6"></div><div class="product-info"><p class="product-cat">Running · Men</p><h3 class="product-name">SpeedForm Tights</h3><div class="product-footer"><span class="product-price">₹1,099</span><button class="btn-add">+ Add</button></div></div></div>
+            <div class="product-card"><div class="product-img img-5"><span class="badge-new">NEW</span></div><div class="product-info"><p class="product-cat">Football · Unisex</p><h3 class="product-name">EliteKit Training Set</h3><div class="product-footer"><span class="product-price">₹2,799</span><button class="btn-add">+ Add</button></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand"><div class="footer-logo">ATHLETIX</div><p>Built to perform. Made for champions.</p></div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a onclick="navigate('home')">Home</a></li><li><a onclick="navigate('shop')">Shop</a></li><li><a onclick="navigate('about')">About</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact</h4><p>support@athletix.in</p><p>+91 98765 43210</p><p>Nagpur, Maharashtra, India</p></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ATHLETIX. All rights reserved.</p></div>
+    </footer>
+  </div>
+
+  <!-- ========== ABOUT PAGE ========== -->
+  <div class="page" id="page-about">
+    <section class="page-hero"><div class="container"><h1 class="page-title">OUR <span class="accent">STORY</span></h1><p class="page-sub">Born from sweat. Forged by passion. Built for every athlete.</p></div></section>
+
+    <section class="section about-mission">
+      <div class="container about-grid">
+        <div class="about-text">
+          <span class="eyebrow-label">WHO WE ARE</span>
+          <h2 class="section-title">WE LIVE <span class="accent">FOR</span> THE GAME</h2>
+          <p>ATHLETIX was founded in 2020 in Nagpur, Maharashtra — by athletes, for athletes. We grew tired of overpriced gear that didn't perform when it mattered most. So we built something better.</p>
+          <p>Every stitch, every seam, every thread is engineered with one goal: to give you an edge. Whether you're hitting PRs in the gym, chasing a finish line, or dominating the pitch — our gear moves with you, not against you.</p>
+          <p>We're not a fashion label. We're a performance brand. And we're just getting started.</p>
+        </div>
+        <div class="about-visual">
+          <div class="about-img-placeholder"><div class="about-img-text">EST. 2020<br/>NAGPUR</div></div>
+          <div class="about-accent-box">Performance. Passion. Purpose.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section values-section">
+      <div class="container">
+        <h2 class="section-title text-center">WHAT <span class="accent">DRIVES</span> US</h2>
+        <div class="values-grid">
+          <div class="value-card"><div class="value-num">01</div><h3>Performance First</h3><p>Every design decision starts with one question: does this make the athlete faster, stronger, or more comfortable?</p></div>
+          <div class="value-card"><div class="value-num">02</div><h3>Accessible Quality</h3><p>World-class performance wear shouldn't cost a fortune. We make premium accessible to every level of athlete.</p></div>
+          <div class="value-card"><div class="value-num">03</div><h3>Built to Last</h3><p>Fast fashion is the enemy of sport. Our gear is made to endure thousands of sessions without losing shape or function.</p></div>
+          <div class="value-card"><div class="value-num">04</div><h3>Community First</h3><p>We sponsor local sports teams, host community runs, and reinvest in the athletes who inspire us every day.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team-section">
+      <div class="container">
+        <h2 class="section-title">MEET THE <span class="accent">TEAM</span></h2>
+        <div class="team-grid">
+          <div class="team-card"><div class="team-avatar av-1">AK</div><h3 class="team-name">Arjun Kulkarni</h3><p class="team-role">Founder & CEO</p><p class="team-bio">Former national-level sprinter. Arjun built ATHLETIX to solve the performance gear problem he lived every day on the track.</p></div>
+          <div class="team-card"><div class="team-avatar av-2">PS</div><h3 class="team-name">Priya Sharma</h3><p class="team-role">Head of Design</p><p class="team-bio">10 years in sportswear design. Priya obsesses over the details that separate good gear from great gear.</p></div>
+          <div class="team-card"><div class="team-avatar av-3">RT</div><h3 class="team-name">Rahul Thakur</h3><p class="team-role">Head of Product</p><p class="team-bio">Materials scientist and marathon runner. Rahul sources and tests every fabric before it ever sees a sewing machine.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-banner">
+      <div class="container promo-inner">
+        <div><h2 class="promo-title">JOIN THE <span class="accent">MOVEMENT</span></h2><p class="promo-sub">50,000+ athletes already chose ATHLETIX. Your turn.</p></div>
+        <button onclick="navigate('shop')" class="btn btn-primary">Shop Now</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand"><div class="footer-logo">ATHLETIX</div><p>Built to perform. Made for champions.</p></div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a onclick="navigate('home')">Home</a></li><li><a onclick="navigate('shop')">Shop</a></li><li><a onclick="navigate('about')">About</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact</h4><p>support@athletix.in</p><p>+91 98765 43210</p><p>Nagpur, Maharashtra, India</p></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ATHLETIX. All rights reserved.</p></div>
+    </footer>
+  </div>
+
+  <!-- ========== CONTACT PAGE ========== -->
+  <div class="page" id="page-contact">
+    <section class="page-hero"><div class="container"><h1 class="page-title">GET IN <span class="accent">TOUCH</span></h1><p class="page-sub">We're real people. We respond within 24 hours — always.</p></div></section>
+
+    <section class="section contact-section">
+      <div class="container contact-layout">
+        <div class="contact-form-wrap">
+          <h2 class="form-title">Send Us a Message</h2>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group"><label for="fname">First Name</label><input type="text" id="fname" placeholder="Arjun" required /></div>
+              <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Kulkarni" required /></div>
+            </div>
+            <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="you@example.com" required /></div>
+            <div class="form-group"><label for="phone">Phone Number (Optional)</label><input type="tel" id="phone" placeholder="+91 98765 43210" /></div>
+            <div class="form-group"><label for="subject">Subject</label><select id="subject"><option value="">Select a topic...</option><option>Order Enquiry</option><option>Returns & Exchanges</option><option>Product Questions</option><option>Wholesale / Bulk Order</option><option>Sponsorship</option><option>Other</option></select></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" rows="5" placeholder="Tell us how we can help..." required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message →</button>
+            <div class="form-success" id="formSuccess">✅ Message sent! We'll get back to you within 24 hours.</div>
+          </form>
+        </div>
+        <div class="contact-info">
+          <div class="info-block"><div class="info-icon">📍</div><div><h4>Our Office</h4><p>42 Sitabuldi Main Road<br/>Nagpur, Maharashtra 440012<br/>India</p></div></div>
+          <div class="info-block"><div class="info-icon">📞</div><div><h4>Phone</h4><p>+91 98765 43210</p><p class="info-note">Mon–Sat, 9 AM – 6 PM IST</p></div></div>
+          <div class="info-block"><div class="info-icon">✉️</div><div><h4>Email</h4><p>support@athletix.in</p><p class="info-note">We respond within 24 hours</p></div></div>
+          <div class="info-block"><div class="info-icon">📦</div><div><h4>Returns</h4><p>returns@athletix.in</p><p class="info-note">30-day hassle-free returns</p></div></div>
+          <div class="social-links"><h4>Follow Us</h4><div class="social-row"><a href="#" class="social-btn">Instagram</a><a href="#" class="social-btn">Twitter/X</a><a href="#" class="social-btn">YouTube</a></div></div>
+          <div class="faq-teaser">
+            <h4>Common Questions</h4>
+            <details class="faq-item"><summary>How long does shipping take?</summary><p>Standard delivery is 3–5 business days across India. Express options available at checkout.</p></details>
+            <details class="faq-item"><summary>Can I exchange my size?</summary><p>Yes! We offer free size exchanges within 30 days of purchase, as long as the item is unworn and tagged.</p></details>
+            <details class="faq-item"><summary>Do you offer bulk/team orders?</summary><p>Absolutely. We offer custom team kits and bulk discounts. Email us at wholesale@athletix.in for a quote.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand"><div class="footer-logo">ATHLETIX</div><p>Built to perform. Made for champions.</p></div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a onclick="navigate('home')">Home</a></li><li><a onclick="navigate('shop')">Shop</a></li><li><a onclick="navigate('about')">About</a></li><li><a onclick="navigate('contact')">Contact</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact</h4><p>support@athletix.in</p><p>+91 98765 43210</p><p>Nagpur, Maharashtra, India</p></div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ATHLETIX. All rights reserved.</p></div>
+    </footer>
+  </div>
+
+  <script>
+    // ========== SPA NAVIGATION ==========
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.dataset.page === page);
+      });
+      document.getElementById('navLinks').classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      initPage(page);
+    }
+
+    function initPage(page) {
+      const container = document.getElementById('page-' + page);
+      // Scroll reveal for this page
+      container.querySelectorAll('.product-card, .feature, .value-card, .team-card, .category-card, .info-block').forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(24px)';
+        el.style.transition = `opacity 0.5s ease ${i * 0.06}s, transform 0.5s ease ${i * 0.06}s`;
+        setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, 50);
+      });
+      // Rebind add buttons
+      container.querySelectorAll('.btn-add').forEach(btn => {
+        btn.onclick = function() {
+          const orig = this.textContent;
+          this.textContent = '✓ Added!';
+          this.style.cssText = 'background:var(--accent);color:var(--black);border-color:var(--accent)';
+          setTimeout(() => { this.textContent = orig; this.style.cssText = ''; }, 1500);
+        };
+      });
+      // Size buttons
+      container.querySelectorAll('.size-btn').forEach(btn => {
+        btn.onclick = () => btn.classList.toggle('active');
+      });
+      // Filter reset
+      const reset = container.querySelector('.filter-reset');
+      if (reset) {
+        reset.onclick = () => {
+          container.querySelectorAll('.filters-sidebar input[type="checkbox"]').forEach((cb, i) => cb.checked = i === 0);
+          container.querySelectorAll('.filters-sidebar input[type="radio"]').forEach((r, i) => r.checked = i === 0);
+          container.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        };
+      }
+      // Contact form
+      const form = container.querySelector('#contactForm');
+      if (form) {
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          btn.textContent = 'Sending...'; btn.disabled = true;
+          setTimeout(() => {
+            btn.textContent = '✓ Message Sent!';
+            btn.style.background = '#2a5a2a'; btn.style.color = '#7aff7a';
+            const success = container.querySelector('#formSuccess');
+            if (success) success.style.display = 'block';
+            form.reset();
+            setTimeout(() => {
+              btn.textContent = 'Send Message →'; btn.style.background = ''; btn.style.color = ''; btn.disabled = false;
+              if (success) success.style.display = 'none';
+            }, 4000);
+          }, 1200);
+        };
+      }
+    }
+
+    // ========== HAMBURGER ==========
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // ========== NAVBAR SCROLL ==========
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.padding = window.scrollY > 50 ? '0.75rem 2.5rem' : '1.25rem 2.5rem';
+    });
+
+    // Init home page on load
+    initPage('home');
+  </script>
+</body>
+</html>
